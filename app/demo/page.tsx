@@ -96,7 +96,9 @@ export default function DemoPage() {
 
   // wipe transition: veil sweeps in, scene swaps while covered, veil sweeps out
   const idxRef = useRef(0);
-  idxRef.current = idx;
+  useEffect(() => {
+    idxRef.current = idx;
+  });
   const [shown, setShown] = useState(0);
   const [veil, setVeil] = useState<number | null>(null);
   if (shown !== idx && veil === null) setVeil(idx);
@@ -124,18 +126,19 @@ export default function DemoPage() {
       className={`fixed inset-0 select-none overflow-hidden bg-[#0b0c0f] font-sans text-white ${playing ? "" : "paused"}`}
       style={{ cursor: playing ? "none" : "default" }}
     >
-      {/* scene stack — outgoing scene fades out under the incoming one */}
-      {view.prev !== null && !skipExit && (
-        <div key={`exit-${view.prev}-${view.idx}`} className="scene-exit absolute inset-0">
-          {(() => {
-            const Prev = TIMELINE[view.prev].Scene;
-            return <Prev paused={!playing} instant />;
-          })()}
-        </div>
-      )}
-      <div key={view.idx} className="scene-enter absolute inset-0">
+      {/* active scene — remounts on swap so its entrance animations play */}
+      <div key={shown} className="scene-enter absolute inset-0">
         <Scene paused={!playing} />
       </div>
+
+      {/* wipe veil — sweeps in from the right, covers the scene swap, sweeps out left */}
+      {veil !== null && (
+        <div key={veil} className="veil-sweep pointer-events-none absolute inset-0 z-10">
+          <div className="absolute inset-0 bg-[#0b0c0f]" />
+          <div className="absolute inset-y-0 left-0 w-1.5 bg-tray" />
+          <div className="absolute inset-y-0 right-0 w-1.5 bg-tray" />
+        </div>
+      )}
 
       {/* progress bar */}
       <div className="absolute inset-x-0 bottom-0 z-20 h-1 bg-white/10">

@@ -1,4 +1,15 @@
 import Link from "next/link";
+import { supabaseConfigured } from "@/lib/supabase-server";
+
+function SetupBanner() {
+  if (supabaseConfigured) return null;
+  return (
+    <div className="border-b border-amber-200 bg-amber-50 px-5 py-2.5 text-center text-sm text-amber-800">
+      <strong>Setup mode.</strong> Supabase is not configured — pages load, but accounts, menus and
+      orders won&apos;t work. Copy <code>.env.example</code> to <code>.env.local</code> and add your keys.
+    </div>
+  );
+}
 
 const steps = [
   ["1", "Sign up with outlet details and phone"],
@@ -22,6 +33,7 @@ const customerFlow = [
 export default function Home() {
   return (
     <main className="flex-1">
+      <SetupBanner />
       <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
         <span className="text-lg font-bold tracking-tight">SayTray</span>
         <div className="flex items-center gap-3 text-sm">

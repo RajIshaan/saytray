@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getOutlet } from "@/lib/get-outlet";
+import { supabaseConfigured } from "@/lib/supabase-server";
 
 const tabs = [
   ["/dashboard", "Orders"],
@@ -13,6 +14,12 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
 
   return (
     <div className="flex min-h-screen flex-col">
+      {!supabaseConfigured && (
+        <div className="border-b border-amber-200 bg-amber-50 px-5 py-2.5 text-center text-sm text-amber-800">
+          <strong>Setup mode.</strong> Supabase is not configured — add your keys to{" "}
+          <code>.env.local</code> and restart to enable menus, orders and auth.
+        </div>
+      )}
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <div>
