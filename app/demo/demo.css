@@ -1,0 +1,96 @@
+/* SayTray demo — motion graphics keyframes */
+
+@keyframes d-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes d-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes d-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes d-slide-r {
+  from { opacity: 0; transform: translateX(64px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes d-slide-l {
+  from { opacity: 0; transform: translateX(-64px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes d-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(36, 66, 245, 0.45); }
+  50% { transform: scale(1.09); box-shadow: 0 0 0 22px rgba(36, 66, 245, 0); }
+}
+@keyframes d-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -36px) scale(1.15); }
+  66% { transform: translate(-36px, 26px) scale(0.92); }
+}
+@keyframes d-grow-w {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes d-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes d-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes d-scan {
+  0% { top: 4%; }
+  100% { top: 92%; }
+}
+@keyframes d-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* scene-to-scene transition: incoming scene eases in */
+@keyframes d-scene-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+.scene-enter {
+  animation: d-scene-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* wipe veil: sweeps in from the right, covers the scene swap, sweeps out left */
+@keyframes d-veil {
+  0% { transform: translateX(102%); }
+  42% { transform: translateX(0); }
+  58% { transform: translateX(0); }
+  100% { transform: translateX(-102%); }
+}
+.veil-sweep {
+  animation: d-veil 1.15s cubic-bezier(0.65, 0, 0.35, 1) both;
+  will-change: transform;
+}
+
+/* one-shot entrances (set delay inline) */
+.d-up { opacity: 0; animation: d-fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.d-in { opacity: 0; animation: d-fade-in 0.9s ease forwards; }
+.d-pop { opacity: 0; animation: d-pop 0.55s cubic-bezier(0.2, 0.7, 0.3, 1.2) forwards; }
+.d-r { opacity: 0; animation: d-slide-r 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.d-l { opacity: 0; animation: d-slide-l 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.d-grow { transform-origin: left; transform: scaleX(0); animation: d-grow-w 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+
+/* loops */
+.d-blob { animation: d-blob 10s ease-in-out infinite; }
+.d-pulse { animation: d-pulse 1.7s ease-in-out infinite; }
+.d-flash { animation: d-flash 1s ease-in-out infinite; }
+.d-caret { animation: d-caret 0.9s steps(1) infinite; }
+.d-ring { animation: d-ring 1.8s ease-out infinite; }
+.d-scan { animation: d-scan 2.4s ease-in-out infinite alternate; }
+
+/* freeze every animation when paused */
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+}
