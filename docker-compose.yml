@@ -1,0 +1,10 @@
+services:
+  saytray:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # Optional: mount your keys to unlock Supabase + voice AI.
+    # Without them the app still starts and shows a "setup mode" banner.
+    # env_file:
+    #   - .env.local

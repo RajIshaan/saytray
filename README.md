@@ -94,6 +94,16 @@ Open [http://localhost:3000](http://localhost:3000) — sign up, build a menu, g
 | `/o/[outlet]/order/[orderId]` | Guests | Token + live order status |
 | `/demo` | Everyone | Auto-playing motion-graphics product overview |
 
+## 🐳 Run with Docker
+
+One command — no keys needed to start:
+
+```bash
+docker compose up --build
+```
+
+Then open [http://localhost:3000](http://localhost:3000). The app boots in **setup mode** (a banner explains what's missing) until real keys are provided — uncomment `env_file` in `docker-compose.yml` or pass the vars from `.env.example` to unlock Supabase and voice AI.
+
 ## 📦 Deploy
 
 Push to GitHub → import in [Vercel](https://vercel.com) → add the env vars → deploy. Runs anywhere Next.js runs.
